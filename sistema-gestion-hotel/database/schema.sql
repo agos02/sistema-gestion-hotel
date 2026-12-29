@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS `sistema_hotel`.`usuarios` (
   `rol` ENUM('ADMINISTRADOR', 'RECEPCIONISTA') NOT NULL,
   `activo` TINYINT NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
-  UNIQUE INDEX `nombre_usuario_UNIQUE` (`nombre_usuario` ASC) VISIBLE)
+  UNIQUE INDEX `nombre_usuario_UNIQUE` (`nombre_usuario` ASC) )
 ENGINE = InnoDB;
 
 
@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS `sistema_hotel`.`huespedes` (
   `domicilio` VARCHAR(100) NULL,
   `activo` TINYINT NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
-  UNIQUE INDEX `dni_UNIQUE` (`dni` ASC) VISIBLE)
+  UNIQUE INDEX `dni_UNIQUE` (`dni` ASC) )
 ENGINE = InnoDB;
 
 
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS `sistema_hotel`.`habitaciones` (
   `estado` ENUM('DISPONIBLE', 'OCUPADA', 'MANTENIMIENTO') NOT NULL DEFAULT 'DISPONIBLE',
   `activo` TINYINT NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
-  UNIQUE INDEX `numero_UNIQUE` (`numero` ASC) VISIBLE)
+  UNIQUE INDEX `numero_UNIQUE` (`numero` ASC) )
 ENGINE = InnoDB;
 
 
@@ -80,8 +80,8 @@ CREATE TABLE IF NOT EXISTS `sistema_hotel`.`reservas` (
   `fecha_checkin` DATETIME NULL,
   `fecha_checkout` DATETIME NULL,
   PRIMARY KEY (`id`),
-  INDEX `fk_reservas_huesped_idx` (`id_huesped` ASC) VISIBLE,
-  INDEX `fk_reservas_habitacion_idx` (`id_habitacion` ASC) VISIBLE,
+  INDEX `fk_reservas_huesped_idx` (`id_huesped` ASC) ,
+  INDEX `fk_reservas_habitacion_idx` (`id_habitacion` ASC) ,
   CONSTRAINT `fk_reservas_huesped`
     FOREIGN KEY (`id_huesped`)
     REFERENCES `sistema_hotel`.`huespedes` (`id`)
@@ -106,7 +106,7 @@ CREATE TABLE IF NOT EXISTS `sistema_hotel`.`pagos` (
   `metodo` VARCHAR(30) NULL,
   `estado` ENUM('PENDIENTE', 'PAGADO') NOT NULL DEFAULT 'PENDIENTE',
   PRIMARY KEY (`id`),
-  UNIQUE INDEX `id_reserva_UNIQUE` (`id_reserva` ASC) VISIBLE,
+  UNIQUE INDEX `id_reserva_UNIQUE` (`id_reserva` ASC) ,
   CONSTRAINT `fk_pagos_reserva`
     FOREIGN KEY (`id_reserva`)
     REFERENCES `sistema_hotel`.`reservas` (`id`)
@@ -126,7 +126,7 @@ CREATE TABLE IF NOT EXISTS `sistema_hotel`.`mantenimientos` (
   `fecha_fin` DATE NULL,
   `estado` ENUM('PENDIENTE', 'EN_PROCESO', 'FINALIZADO') NOT NULL DEFAULT 'PENDIENTE',
   PRIMARY KEY (`id`),
-  INDEX `fk_mantenimientos_habitacion_idx` (`id_habitacion` ASC) VISIBLE,
+  INDEX `fk_mantenimientos_habitacion_idx` (`id_habitacion` ASC) ,
   CONSTRAINT `fk_mantenimientos_habitacion`
     FOREIGN KEY (`id_habitacion`)
     REFERENCES `sistema_hotel`.`habitaciones` (`id`)
